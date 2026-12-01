@@ -1,0 +1,25 @@
+{
+  "name": "messaging-app-qa-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini Playwright + TypeScript framework (POM, API mocking, CI, reporting) for a dummy messaging app",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "install:browsers": "playwright install chromium",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test --project=chromium",
+    "test:smoke": "playwright test --project=chromium --grep @smoke",
+    "test:all-browsers": "playwright test",
+    "test:headed": "playwright test --project=chromium --headed",
+    "test:ui": "playwright test --project=chromium --ui",
+    "report": "playwright show-report",
+    "serve": "node scripts/serve-app.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "~1.61.1",
+    "@types/node": "^20.12.11",
+    "typescript": "~5.9.3"
+  }
+}
